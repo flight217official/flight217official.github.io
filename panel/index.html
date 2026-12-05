@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0b12">
+<title>BHRKCGAME · Takip Paneli</title>
+<style>
+:root{--bg:#0d0b12;--card:#17141f;--card2:#1f1b2a;--line:#2b2638;--txt:#f2eff7;--mut:#9a93ab;--red:#e62028;--grn:#26b84a;--yel:#ffd640;--blu:#3b8cff}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:inherit}.wrap{max-width:1100px;margin:0 auto;padding:16px 14px 60px}
+.brand{font-weight:900;letter-spacing:.5px;font-size:20px}.brand b{color:var(--red)}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.mut{color:var(--mut);font-size:13px}
+.login{max-width:380px;margin:12vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.login h1{margin:0 0 6px;font-size:22px}.login input[type=password]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:16px;margin:14px 0 10px}
+button{background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:700;font-size:15px;cursor:pointer;width:100%}
+button.ghost{background:transparent;border:1px solid var(--line);width:auto;padding:8px 12px;font-weight:600;font-size:13px}
+.err{color:#ff6b6b;min-height:20px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:6px 0 18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi .v{font-size:28px;font-weight:800;margin-top:2px}.kpi .l{color:var(--mut);font-size:13px}
+.up{color:var(--grn)}.down{color:#ff6b6b}.flat{color:var(--mut)}
+h2{font-size:16px;margin:22px 0 10px;letter-spacing:.3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;overflow:hidden}
+.pc .top{display:flex;justify-content:space-between;align-items:center}.pc .name{font-weight:700}
+.pc .n{font-size:30px;font-weight:800;margin:6px 0 0}.pc .sub{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.pc .bar{position:absolute;left:0;top:0;bottom:0;width:4px}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:var(--card2);color:var(--mut)}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px}
+.tbl th,.tbl td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl th{color:var(--mut);font-weight:600;font-size:12px;background:var(--card2)}
+.tbl tr:last-child td{border-bottom:0}.scroll{overflow-x:auto;border-radius:16px}
+.vid{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.vid:last-child{border-bottom:0}.vid .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+svg.sp{display:block;margin-top:8px}
+.note{background:var(--card2);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;color:var(--mut);font-size:13px;margin-top:18px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login" class="login">
+    <div class="brand">BHRK<b>C</b>GAME</div>
+    <h1>Takip Paneli</h1>
+    <div class="mut">Bu sayfa şifrelidir. Veriler yalnızca doğru şifreyle cihazında çözülür.</div>
+    <form id="f"><input id="pw" type="password" autocomplete="current-password" placeholder="Panel şifresi" required>
+      <label class="mut"><input id="rem" type="checkbox"> Bu cihazda hatırla</label>
+      <div id="err" class="err"></div><button id="go">Aç</button></form>
+  </div>
+  <div id="app" class="hide">
+    <header><div><div class="brand">BHRK<b>C</b>GAME · Takip Paneli</div><div class="mut" id="upd"></div></div>
+      <div style="display:flex;gap:8px"><button class="ghost" id="rel">Yenile</button><button class="ghost" id="out">Çıkış</button></div></header>
+    <div class="kpis" id="kpis"></div>
+    <h2>Sosyal medya hesapları</h2><div class="grid" id="plat"></div>
+    <h2>Oyun bazında video izlenmeleri</h2><div class="scroll"><table class="tbl" id="games"></table></div>
+    <h2>Mağazalar</h2><div class="scroll"><table class="tbl" id="stores"></table></div>
+    <h2>Videolar <span class="mut" id="vcount"></span></h2><div class="list" id="vids"></div>
+    <div class="note" id="src"></div>
+  </div>
+</div>
+<script>
+const PLAT={youtube:{n:"YouTube",c:"#ff2d2d",f:"Abone"},tiktok:{n:"TikTok",c:"#25f4ee",f:"Takipçi"},instagram:{n:"Instagram",c:"#e1306c",f:"Takipçi"},
+  x:{n:"X",c:"#e7e9ea",f:"Takipçi"},threads:{n:"Threads",c:"#b3b3b3",f:"Takipçi"},discord:{n:"Discord",c:"#5865f2",f:"Üye"},facebook:{n:"Facebook",c:"#1877f2",f:"Takipçi"}};
+const GAMES={melonwars:"Melon Wars",flight217:"Flight 217",wingsuit:"Wingsuit",ironsails:"Iron Sails",eggbalance:"Egg Balance",studio:"Stüdyo / genel"};
+const STORE={epic:"Epic Games Store",steam:"Steam",play:"Google Play",appstore:"App Store"};
+const nf=new Intl.NumberFormat("tr-TR");const fmt=v=>v==null?"–":nf.format(v);
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function unlockKey(pw){
+  const k=await (await fetch("key.json",{cache:"no-store"})).json();
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  const kek=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:ub(k.salt),iterations:k.iter},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const der=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(k.iv)},kek,ub(k.ct));
+  return crypto.subtle.importKey("pkcs8",der,{name:"RSA-OAEP",hash:"SHA-256"},false,["decrypt"]);
+}
+async function open1(priv,b){const raw=await crypto.subtle.decrypt({name:"RSA-OAEP"},priv,ub(b.k));
+  const key=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(b.iv)},key,ub(b.ct))));}
+async function loadFile(priv,name){try{const r=await fetch(name+".json",{cache:"no-store"});if(!r.ok)return{};const j=await r.json();const o={};
+  for(const d of Object.keys(j))o[d]=await open1(priv,j[d]);return o;}catch(e){return{}}}
+// one merged snapshot per day: manual first, automatic values on top (they are fresher)
+function merge(a,b){if(!a)return b;if(!b)return a;const o=structuredClone(a);
+  for(const k of ["social"])o[k]={...(a[k]||{}),...(b[k]||{})};
+  const key=v=>v.platform+"|"+(v.url||v.title);const vm=new Map((a.videos||[]).map(v=>[key(v),v]));(b.videos||[]).forEach(v=>vm.set(key(v),{...vm.get(key(v)),...v}));o.videos=[...vm.values()];
+  const sk=s=>s.game+"|"+s.store+"|"+s.metric;const sm=new Map((a.stores||[]).map(s=>[sk(s),s]));(b.stores||[]).forEach(s=>sm.set(sk(s),s));o.stores=[...sm.values()];
+  o.t=[a.t,b.t].filter(Boolean).sort().pop();o.src=[...new Set([...(a.src||[]),...(b.src||[])])];return o;}
+let DAYS=[],SNAP={};
+async function load(priv){const [m,a]=await Promise.all([loadFile(priv,"manual"),loadFile(priv,"auto")]);
+  DAYS=[...new Set([...Object.keys(m),...Object.keys(a)])].sort();let prev=null;SNAP={};
+  for(const d of DAYS){prev=merge(merge(prev,m[d]),a[d]);SNAP[d]=prev;} // carry values forward day to day
+  render();}
+const latest=()=>SNAP[DAYS[DAYS.length-1]]||{social:{},videos:[],stores:[]};
+const dayAgo=n=>SNAP[DAYS[Math.max(0,DAYS.length-1-n)]]||latest();
+function delta(now,then){if(now==null||then==null)return"";const d=now-then;return`<span class="${d>0?"up":d<0?"down":"flat"}">${d>0?"+":""}${fmt(d)}</span>`;}
+function spark(vals,color){const v=vals.filter(x=>x!=null);if(v.length<2)return"";const w=220,h=36,mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;
+  const pts=v.map((x,i)=>`${(i/(v.length-1)*w).toFixed(1)},${(h-3-(x-mn)/r*(h-6)).toFixed(1)}`).join(" ");
+  return`<svg class="sp" width="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2"/></svg>`;}
+const series=(f,n=30)=>DAYS.slice(-n).map(d=>f(SNAP[d]));
+const sumF=s=>Object.values(s.social||{}).reduce((t,x)=>t+(x.followers||0),0);
+const sumV=s=>(s.videos||[]).reduce((t,x)=>t+(x.views||0),0);
+const storeVal=(s,g,st,m)=>((s.stores||[]).find(x=>x.game==g&&x.store==st&&(!m||x.metric==m))||{}).value;
+function render(){const L=latest(),Y=dayAgo(1),W=dayAgo(7);
+  document.getElementById("upd").textContent="Son güncelleme: "+(L.t?new Date(L.t).toLocaleString("tr-TR"):"henüz veri yok");
+  const mob=s=>(s.stores||[]).filter(x=>(x.store=="play"||x.store=="appstore")&&/İndirme/.test(x.metric)).reduce((t,x)=>t+(x.value||0),0);
+  const K=[["Toplam takipçi",sumF],["Toplam video izlenmesi",sumV],["Melon Wars istek listesi",s=>storeVal(s,"melonwars","epic","İstek listesi")],["Mobil indirmeler",mob]];
+  document.getElementById("kpis").innerHTML=K.map(([l,f])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${fmt(f(L))}</div>
+    <div class="mut">Dün: ${delta(f(L),f(Y))||"–"} · 7 gün: ${delta(f(L),f(W))||"–"}</div>${spark(series(f),"#e62028")}</div>`).join("");
+  document.getElementById("plat").innerHTML=Object.keys(PLAT).filter(p=>L.social&&L.social[p]).map(p=>{const s=L.social[p],P=PLAT[p];
+    const fs=f=>(f.social&&f.social[p]||{}).followers;
+    return`<div class="pc"><div class="bar" style="background:${P.c}"></div><div class="top"><span class="name">${P.n}</span>${s.url?`<a class="tag" href="${s.url}" target="_blank" rel="noopener">${s.handle||"aç"}</a>`:""}</div>
+    <div class="n">${fmt(s.followers)} <span class="mut" style="font-size:14px;font-weight:500">${P.f}</span></div>
+    <div class="sub"><span>Dün ${delta(s.followers,fs(Y))||"–"}</span><span>7 gün ${delta(s.followers,fs(W))||"–"}</span>${s.posts!=null?`<span>${fmt(s.posts)} gönderi</span>`:""}${s.views!=null?`<span>${fmt(s.views)} izlenme</span>`:""}${s.likes!=null?`<span>${fmt(s.likes)} beğeni</span>`:""}</div>
+    ${spark(series(fs),P.c)}</div>`}).join("")||`<div class="mut">Henüz hesap verisi yok.</div>`;
+  const vids=L.videos||[];const plats=Object.keys(PLAT).filter(p=>vids.some(v=>v.platform==p));
+  const gs=Object.keys(GAMES).filter(g=>vids.some(v=>v.game==g));
+  const cell=(g,p)=>vids.filter(v=>(!g||v.game==g)&&(!p||v.platform==p)).reduce((t,v)=>t+(v.views||0),0);
+  document.getElementById("games").innerHTML=gs.length?`<tr><th>Oyun</th>${plats.map(p=>`<th>${PLAT[p].n}</th>`).join("")}<th>Toplam</th></tr>`+
+    gs.map(g=>`<tr><td>${GAMES[g]}</td>${plats.map(p=>`<td>${fmt(cell(g,p))}</td>`).join("")}<td><b>${fmt(cell(g))}</b></td></tr>`).join("")+
+    `<tr><td><b>Toplam</b></td>${plats.map(p=>`<td><b>${fmt(cell(null,p))}</b></td>`).join("")}<td><b>${fmt(cell())}</b></td></tr>`:`<tr><td class="mut">Henüz video verisi yok.</td></tr>`;
+  const st=(L.stores||[]).slice().sort((a,b)=>Object.keys(GAMES).indexOf(a.game)-Object.keys(GAMES).indexOf(b.game));
+  document.getElementById("stores").innerHTML=st.length?`<tr><th>Oyun</th><th>Mağaza</th><th>Ölçüm</th><th>Değer</th><th>7 gün</th></tr>`+
+    st.map(s=>`<tr><td>${GAMES[s.game]||s.game}</td><td>${s.url?`<a href="${s.url}" target="_blank" rel="noopener">${STORE[s.store]||s.store}</a>`:STORE[s.store]||s.store}</td><td>${s.metric}</td><td><b>${fmt(s.value)}</b></td><td>${delta(s.value,storeVal(W,s.game,s.store,s.metric))||"–"}</td></tr>`).join(""):`<tr><td class="mut">Henüz mağaza verisi yok.</td></tr>`;
+  const vs=vids.slice().sort((a,b)=>(b.views||0)-(a.views||0));document.getElementById("vcount").textContent=vs.length?`(${vs.length})`:"";
+  document.getElementById("vids").innerHTML=vs.map(v=>`<div class="vid"><div class="t"><span class="tag" style="border-left:3px solid ${(PLAT[v.platform]||{}).c}">${(PLAT[v.platform]||{}).n||v.platform}</span>
+    ${v.url?`<a href="${v.url}" target="_blank" rel="noopener">${v.title}</a>`:v.title} <span class="mut">· ${GAMES[v.game]||""}</span></div>
+    <div style="white-space:nowrap"><b>${fmt(v.views)}</b> <span class="mut">izl.</span>${v.likes!=null?` · ${fmt(v.likes)} ♥`:""}</div></div>`).join("")||`<div class="vid mut">Henüz video yok.</div>`;
+  document.getElementById("src").innerHTML="Kaynaklar: "+((L.src||[]).join(" · ")||"–")+".<br>YouTube saatlik otomatik güncellenir (API anahtarı tanımlıysa); diğer platformlar ve mağazalar Claude tarafından güncellenir. Tüm veriler şifreli saklanır.";}
+let PRIV=null;
+async function start(pw,remember){const err=document.getElementById("err");err.textContent="";document.getElementById("go").textContent="Açılıyor…";
+  try{PRIV=await unlockKey(pw);if(remember)localStorage.setItem("bhrkc_panel",pw);else sessionStorage.setItem("bhrkc_panel",pw);
+    document.getElementById("login").classList.add("hide");document.getElementById("app").classList.remove("hide");await load(PRIV);}
+  catch(e){err.textContent="Şifre yanlış.";localStorage.removeItem("bhrkc_panel");sessionStorage.removeItem("bhrkc_panel");}
+  document.getElementById("go").textContent="Aç";}
+document.getElementById("f").onsubmit=e=>{e.preventDefault();start(document.getElementById("pw").value,document.getElementById("rem").checked);};
+document.getElementById("out").onclick=()=>{localStorage.removeItem("bhrkc_panel");sessionStorage.removeItem("bhrkc_panel");location.reload();};
+document.getElementById("rel").onclick=()=>PRIV&&load(PRIV);
+const saved=localStorage.getItem("bhrkc_panel")||sessionStorage.getItem("bhrkc_panel");if(saved)start(saved,!!localStorage.getItem("bhrkc_panel"));
+</script>
+</body>
+</html>

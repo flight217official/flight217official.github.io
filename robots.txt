@@ -1,3 +1,4 @@
 User-agent: *
+Disallow: /panel/
 Allow: /
 Sitemap: https://flight217game.com/sitemap.xml
