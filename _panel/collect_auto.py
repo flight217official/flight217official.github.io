@@ -1,7 +1,7 @@
 """Otomatik toplayıcı (GitHub Actions, saatlik). Şu an: YouTube Data API v3 (env YT_API_KEY).
 Anahtar yoksa hiçbir şey yazmaz. Çıktı: panel/auto.json içinde bugünün şifreli kaydı.
 """
-import datetime, json, os, re, sys, urllib.parse, urllib.request
+import datetime, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from panel_crypto import store
 
@@ -27,7 +27,11 @@ def youtube():
     s = ch["statistics"]; uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
     ids, page = [], None
     while True:
-        r = yt("playlistItems", part="contentDetails", playlistId=uploads, maxResults=50, **({"pageToken": page} if page else {}))
+        try:
+            r = yt("playlistItems", part="contentDetails", playlistId=uploads, maxResults=50, **({"pageToken": page} if page else {}))
+        except urllib.error.HTTPError as e:
+            if e.code == 404: break  # no public uploads yet
+            raise
         ids += [i["contentDetails"]["videoId"] for i in r.get("items", [])]
         page = r.get("nextPageToken")
         if not page: break
